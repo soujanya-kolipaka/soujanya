@@ -1,0 +1,123 @@
+---
+title: "Data Visualization Portfolio"
+subtitle: "Welcome to souajnya's Data Science Journey"
+author: "souajnya"
+format: html
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Welcome to My Portfolio! 👋
+
+Hello! My nickname is **souajnya**. Welcome to my Quarto data visualization portfolio showcasing my Python and matplotlib skills. I'm passionate about turning data into meaningful insights through beautiful and informative visualizations.
+
+---
+
+## Bar Graph: Sales Performance by Product Category
+
+```{python}
+#| echo: true
+#| fig-width: 10
+#| fig-height: 6
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Sample data for product categories
+categories = ['Electronics', 'Clothing', 'Books', 'Home & Garden', 'Sports']
+sales = [85000, 62000, 38000, 45000, 29000]
+colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7']
+
+# Create bar plot
+plt.figure(figsize=(10, 6))
+bars = plt.bar(categories, sales, color=colors, edgecolor='black', linewidth=1.2)
+
+# Customize the plot
+plt.title('Sales Performance by Product Category', fontsize=16, fontweight='bold', pad=20)
+plt.xlabel('Product Categories', fontsize=12, fontweight='bold')
+plt.ylabel('Sales (in $)', fontsize=12, fontweight='bold')
+plt.xticks(rotation=45, ha='right')
+
+# Add value labels on bars
+for bar, value in zip(bars, sales):
+    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1000, 
+             f'${value:,}', ha='center', va='bottom', fontweight='bold')
+
+# Add grid for better readability
+plt.grid(axis='y', alpha=0.3, linestyle='--')
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## Line Graph: Monthly Website Traffic Trends
+
+```{python}
+#| echo: true
+#| fig-width: 10
+#| fig-height: 6
+
+import matplotlib.pyplot as plt
+import numpy as np
+from datetime import datetime, timedelta
+
+# Generate sample monthly data
+months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+visitors = [1200, 1350, 1180, 1650, 2100, 2300, 2150, 2450, 2200, 2800, 3100, 3500]
+page_views = [4800, 5400, 4720, 6600, 8400, 9200, 8600, 9800, 8800, 11200, 12400, 14000]
+
+# Create figure with two y-axes
+fig, ax1 = plt.subplots(figsize=(10, 6))
+
+# Plot visitors
+color1 = '#FF6B6B'
+ax1.set_xlabel('Months', fontsize=12, fontweight='bold')
+ax1.set_ylabel('Unique Visitors', color=color1, fontsize=12, fontweight='bold')
+line1 = ax1.plot(months, visitors, color=color1, marker='o', linewidth=3, markersize=8, label='Visitors')
+ax1.tick_params(axis='y', labelcolor=color1)
+ax1.grid(True, alpha=0.3)
+
+# Create second y-axis for page views
+ax2 = ax1.twinx()
+color2 = '#4ECDC4'
+ax2.set_ylabel('Page Views', color=color2, fontsize=12, fontweight='bold')
+line2 = ax2.plot(months, page_views, color=color2, marker='s', linewidth=3, markersize=8, label='Page Views')
+ax2.tick_params(axis='y', labelcolor=color2)
+
+# Add title
+plt.title('Monthly Website Traffic Trends', fontsize=16, fontweight='bold', pad=20)
+
+# Add legend
+lines1, labels1 = ax1.get_legend_handles_labels()
+lines2, labels2 = ax2.get_legend_handles_labels()
+ax1.legend(lines1 + lines2, labels1 + labels2, loc='upper left')
+
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## Conclusion
+
+This portfolio demonstrates my proficiency in data visualization using Python and matplotlib. Through these examples, I've shown:
+
+- **Bar Charts**: Effective for comparing categorical data and highlighting differences between groups
+- **Line Charts**: Perfect for showing trends over time and relationships between variables
+- **Data Storytelling**: Each visualization tells a story and provides actionable insights
+
+### Key Skills Demonstrated:
+- ✅ Python programming for data analysis
+- ✅ Matplotlib for creating publication-ready visualizations
+- ✅ Data manipulation and preprocessing
+- ✅ Statistical analysis and interpretation
+- ✅ Effective use of color, typography, and layout in visualizations
+
+Thank you for exploring my portfolio! I'm always excited to work on new data visualization challenges and help turn complex data into clear, compelling stories.
+
+---
+
+*Portfolio created by **souajnya** using Quarto and Python*
